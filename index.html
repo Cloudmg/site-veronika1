@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development: Глибоке занурення</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- Глобальні налаштування --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); /* Світлий, чистий фон */
+            color: #2d3436;
+            min-height: 100vh;
+            display: flex;
+            padding: 20px;
+            gap: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* --- Меню (Sidebar) --- */
+        .sidebar {
+            width: 240px;
+            height: calc(100vh - 40px);
+            position: sticky;
+            top: 20px;
+            background: #2d3436;
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .sidebar h2 {
+            font-family: 'Fira Code', monospace;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 18px;
+            color: #00cec9;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 15px;
+        }
+
+        .sidebar ul { list-style: none; }
+        .sidebar li { margin-bottom: 10px; }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #b2bec3;
+            font-weight: 500;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 13px;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            padding-left: 20px; /* Ефект зсуву */
+            border-left: 3px solid #00cec9;
+        }
+
+        /* --- Основний контент --- */
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-family: 'Fira Code', monospace;
+            color: #2d3436;
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: inline-block;
+            border-bottom: 3px solid #00cec9;
+            padding-bottom: 5px;
+        }
+
+        h2 {
+            font-size: 16px;
+            margin: 15px 0 10px;
+            color: #0984e3;
+        }
+
+        /* --- Layout: Текст + Фото збоку --- */
+        .row {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start; /* Вирівнювання по верху */
+        }
+
+        .text-col {
+            flex: 1; /* Текст займає весь вільний простір */
+            text-align: justify;
+        }
+
+        .img-col {
+            flex: 0 0 300px; /* Фіксована ширина для картинки */
+            width: 300px;
+        }
+
+        .img-col img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            display: block;
+            object-fit: cover;
+            height: 200px; /* Однаковий розмір для всіх фото */
+        }
+
+        .caption {
+            font-size: 11px;
+            color: #636e72;
+            text-align: center;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* --- Технологічні картки --- */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tech-card {
+            background: #f5f6fa;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #dcdde1;
+            transition: transform 0.2s;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-3px);
+            border-color: #00cec9;
+        }
+
+        .tech-card h3 {
+            font-size: 14px;
+            color: #2d3436;
+            margin-bottom: 5px;
+        }
+
+        .tech-card p {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #636e72;
+        }
+
+        /* --- Футер --- */
+        footer {
+            margin-top: auto;
+            background: white;
+            color: #2d3436;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border-top: 4px solid #00cec9;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .signature {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 15px;
+            background: #dfe6e9;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        /* --- Адаптивність (Мобільні) --- */
+        @media (max-width: 900px) {
+            body { flex-direction: column; padding: 10px; }
+            .sidebar { width: 100%; height: auto; position: relative; top: 0; }
+            
+            .row {
+                flex-direction: column; /* Фото падає під текст */
+            }
+            .img-col {
+                width: 100%; /* Фото на всю ширину */
+                flex: auto;
+            }
+            .img-col img {
+                height: auto;
+                max-height: 250px;
+            }
+            .tech-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Меню -->
+    <nav class="sidebar">
+        <h2>&lt;WEB_DEV /&gt;</h2>
+        <ul>
+            <li><a href="#history">⏳ Історія та Еволюція</a></li>
+            <li><a href="#core">🛠️ Основи (HTML/CSS)</a></li>
+            <li><a href="#modern">🚀 Сучасні тренди</a></li>
+            <li><a href="#author">👤 Автор роботи</a></li>
+        </ul>
+    </nav>
+
+    <!-- Контент -->
+    <main class="content">
+
+        <!-- Секція 1: Історія -->
+        <section id="history">
+            <h1>Еволюція: Від Web 1.0 до 3.0</h1>
+            <div class="row">
+                <div class="text-col">
+                    <p>
+                        Усе почалося в 1989 році, коли <strong>Тім Бернерс-Лі</strong> створив першу веб-сторінку. Тоді інтернет (Web 1.0) був схожий на велику бібліотеку: користувачі могли лише читати інформацію, але не могли її коментувати чи створювати.
+                    </p>
+                    <p>
+                        З початку 2000-х настав час <strong>Web 2.0</strong> — ера соціальних мереж. Сайти стали інтерактивними. Ми почали завантажувати фото, писати блоги та спілкуватися в реальному часі. Технології AJAX дозволили оновлювати частину сторінки без її перезавантаження.
+                    </p>
+                    <p>
+                        Зараз ми на порозі <strong>Web 3.0</strong>. Це децентралізований інтернет, де головну роль відіграють блокчейн та штучний інтелект, а дані належать користувачам, а не корпораціям.
+                    </p>
+                </div>
+                <div class="img-col">
+                    <!-- Якісне фото мережі/з'єднань -->
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop" alt="Глобальна мережа">
+                    <div class="caption">Візуалізація глобальної мережі даних</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція 2: Технології -->
+        <section id="core">
+            <h1>Фундамент веб-розробки</h1>
+            <div class="row">
+                <div class="text-col">
+                    <p>
+                        Незалежно від того, наскільки складним є сучасний сайт (наприклад, Netflix або Facebook), "під капотом" він використовує три стандартні технології. Браузер — це інструмент, який збирає їх докупи.
+                    </p>
+                    
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <h3>HTML5</h3>
+                            <p>Це каркас. Відповідає за зміст: де заголовок, де абзац, а де кнопка.</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>CSS3</h3>
+                            <p>Це зовнішній вигляд. Кольори, шрифти, анімації та адаптивність під мобільні.</p>
+                        </div>
+                        <div class="tech-card">
+                            <h3>JavaScript</h3>
+                            <p>Це мозок. Логіка роботи, натискання кнопок, завантаження даних із сервера.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="img-col">
+                    <!-- Якісне фото коду -->
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=800&auto=format&fit=crop" alt="Написання коду">
+                    <div class="caption">Процес написання коду в редакторі</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секція 3: Сучасність -->
+        <section id="modern">
+            <h1>Сучасний Frontend</h1>
+            <div class="row">
+                <div class="text-col">
+                    <p>
+                        Робота веб-розробника сьогодні кардинально відрізняється від того, що було 10 років тому. Ми більше не пишемо код "з нуля" для кожної сторінки. Ми будуємо <strong>SPA (Single Page Applications)</strong>.
+                    </p>
+                    <p>
+                        Це сайти, які працюють як мобільні додатки: швидко і плавно. Для цього використовуються потужні фреймворки: <em>React, Vue, Angular</em>. Вони дозволяють розбивати сайт на компоненти (наприклад, окремо "шапка", окремо "кнопка") і використовувати їх повторно.
+                    </p>
+                    <p>
+                        Також важливим став адаптивний дизайн. Сайт повинен ідеально виглядати на екрані будь-якого розміру: від смарт-годинника до телевізора.
+                    </p>
+                </div>
+                <div class="img-col">
+                    <!-- Якісне фото робочого місця -->
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop" alt="Робоче місце розробника">
+                    <div class="caption">Робоче місце сучасного Frontend розробника</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Футер -->
+        <footer id="author">
+            <p>Дякуємо за перегляд! Веб-технології змінюють світ.</p>
+            <div class="signature">
+                Виконала студентка групи ВІТ-3 • Хусточка Вероніка
+            </div>
+        </footer>
+
+    </main>
+
+</body>
+</html>
